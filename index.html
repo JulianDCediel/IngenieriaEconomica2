@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimFinanciero — Ingeniería Económica</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #09090b;
+      --bg2: #111115;
+      --bg3: #18181d;
+      --bg4: #1f1f27;
+      --border: rgba(255, 255, 255, 0.07);
+      --border2: rgba(255, 255, 255, 0.12);
+      --text: #f4f4f5;
+      --text2: #a1a1aa;
+      --text3: #52525b;
+      --accent: #6ee7b7;
+      --accent2: #34d399;
+      --accent3: #059669;
+      --gold: #fbbf24;
+      --blue: #60a5fa;
+      --red: #f87171;
+      --r: 10px;
+      --r2: 16px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 10% 0%, rgba(6, 78, 59, 0.22) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(37, 99, 235, 0.1) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1)
+      }
+
+      50% {
+        opacity: .5;
+        transform: scale(.8)
+      }
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .header-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text3);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 100px;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 5rem;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(110, 231, 183, 0.08);
+      border: 1px solid rgba(110, 231, 183, 0.2);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #f4f4f5 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--blue) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 15px;
+      color: var(--text2);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 20px;
+      align-items: start;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: var(--r2);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-icon {
+      width: 32px;
+      height: 32px;
+      background: rgba(110, 231, 183, 0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text2);
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .field+.field {
+      margin-top: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 7px;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    .prefix {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text3);
+      pointer-events: none;
+    }
+
+    input,
+    select {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      padding: 10px 14px;
+      outline: none;
+      transition: border-color .15s, background .15s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input.has-prefix {
+      padding-left: 30px;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent3);
+      background: var(--bg4);
+    }
+
+    input::placeholder {
+      color: var(--text3);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2352525b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 34px;
+      cursor: pointer;
+    }
+
+    select option {
+      background: #1f1f27;
+    }
+
+    select optgroup {
+      color: var(--text3);
+      font-style: normal;
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 110px;
+      gap: 8px;
+    }
+
+    /* ── SLIDER ── */
+    .slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .slider-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .slider-badge {
+      font-family: 'Syne', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      transition: color 0.15s;
+    }
+
+    .slider-minmax {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: var(--text3);
+      padding: 0 2px;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 5px;
+      background: var(--bg4);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg2);
+      box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.2);
+      transition: box-shadow .15s, transform .1s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      box-shadow: 0 0 0 7px rgba(110, 231, 183, 0.15);
+      transform: scale(1.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg2);
+    }
+
+    .slider-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .slider-unit {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+
+    .live-dot::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* results */
+    .results-panel {
+      display: none;
+    }
+
+    .results-panel.show {
+      display: block;
+    }
+
+    .error-msg {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      border-radius: var(--r);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--red);
+      margin-bottom: 14px;
+      display: none;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .error-msg.show {
+      display: block;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .metric::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent3), transparent);
+    }
+
+    .metric.gold::before {
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+
+    .metric.red::before {
+      background: linear-gradient(90deg, var(--red), transparent);
+    }
+
+    .metric-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-family: 'Syne', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      color: var(--text3);
+      margin-top: 3px;
+      font-family: 'DM Mono', monospace;
+    }
+
+    @keyframes flashUp {
+      0% {
+        opacity: .3;
+        transform: translateY(3px)
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .flash {
+      animation: flashUp 0.22s ease forwards;
+    }
+
+    .conversion-box {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .conv-header {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .conv-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .conv-arrow {
+      font-size: 11px;
+      color: var(--text3);
+      transition: transform .2s;
+    }
+
+    .conv-arrow.open {
+      transform: rotate(180deg);
+    }
+
+    .conv-body {
+      display: none;
+      padding: 14px 16px;
+    }
+
+    .conv-body.open {
+      display: block;
+    }
+
+    .conv-step {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text2);
+      line-height: 1.6;
+    }
+
+    .conv-step:last-child {
+      border-bottom: none;
+    }
+
+    .conv-step-n {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      background: rgba(110, 231, 183, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--accent);
+      margin-top: 1px;
+    }
+
+    .chart-section {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .chart-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 14px;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 90px;
+      width: 100%;
+    }
+
+    .bar-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+
+    .bar {
+      width: 100%;
+      border-radius: 3px 3px 0 0;
+      min-height: 2px;
+      transition: height 0.3s cubic-bezier(.4, 0, .2, 1);
+    }
+
+    .bar.capital {
+      background: var(--accent3);
+    }
+
+    .bar.interes {
+      background: var(--gold);
+      opacity: .85;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text3);
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    .table-section {
+      margin-top: 16px;
+    }
+
+    .table-toggle-btn {
+      width: 100%;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      color: var(--text2);
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .15s;
+      letter-spacing: 0.04em;
+    }
+
+    .table-toggle-btn:hover {
+      background: var(--bg4);
+    }
+
+    .table-wrap {
+      display: none;
+      margin-top: 10px;
+      overflow-x: auto;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+    }
+
+    .table-wrap.show {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      min-width: 600px;
+    }
+
+    thead {
+      background: var(--bg4);
+      position: sticky;
+      top: 0;
+    }
+
+    th {
+      padding: 10px 14px;
+      text-align: right;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text3);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th:first-child {
+      text-align: center;
+    }
+
+    td {
+      padding: 8px 14px;
+      text-align: right;
+      color: var(--text2);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td:first-child {
+      text-align: center;
+      color: var(--text3);
+    }
+
+    td.green {
+      color: var(--accent);
+    }
+
+    td.gold {
+      color: var(--gold);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    tr:hover td {
+      background: rgba(110, 231, 183, 0.04);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    @media (max-width: 800px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .metrics-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      header {
+        padding: 0 1rem;
+      }
+
+      .page {
+        padding: 1.5rem 1rem 4rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-toggle {
+      display: inline-flex;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 4px;
+      gap: 4px;
+      margin-top: 1.8rem;
+    }
+
+    .mode-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 26px;
+      border-radius: 50px;
+      border: none;
+      background: transparent;
+      color: var(--text3);
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: 0.01em;
+    }
+
+    .mode-btn:hover:not(.active) {
+      color: var(--text2);
+      background: var(--bg4);
+    }
+
+    .mode-btn.active {
+      background: var(--accent3);
+      color: #fff;
+      box-shadow: 0 2px 12px rgba(5, 150, 105, 0.4);
+    }
+
+    .mode-btn-icon {
+      font-size: 16px;
+    }
+
+    .inv-type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .inv-type-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 14px 10px;
+      border-radius: var(--r);
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      color: var(--text2);
+      cursor: pointer;
+      transition: all .2s;
+      text-align: center;
+    }
+
+    .inv-type-btn:hover:not(.active) {
+      border-color: var(--border2);
+      background: var(--bg4);
+    }
+
+    .inv-type-btn.active {
+      border-color: var(--accent3);
+      background: rgba(5, 150, 105, 0.1);
+      color: var(--text);
+    }
+
+    .inv-type-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .inv-type-sub {
+      font-family: 'DM Mono', monospace;
+      font-size: 9px;
+      color: var(--text3);
+      line-height: 1.4;
+    }
+
+    .inv-type-btn.active .inv-type-sub {
+      color: var(--accent);
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-dot"></div>Sim<span>Financiero</span>
+    </div>
+    <div class="header-tag">v2.3 — Ingeniería Económica</div>
+  </header>
+
+  <div class="page">
+    <div class="hero">
+      <div class="hero-chip">&#9651; Simulador bancario avanzado</div>
+      <h1 id="heroTitle">Créditos con <em>conversión<br>real de tasas</em></h1>
+      <p id="heroSub">Desliza la tasa y ve cómo cambia todo en tiempo real — el motor convierte cualquier tipo de tasa
+        al período correcto automáticamente.</p>
+      <div class="mode-toggle">
+        <button class="mode-btn active" id="btnPrestamo" onclick="setModo('prestamo')"><span
+            class="mode-btn-icon">🏦</span> Préstamo</button>
+        <button class="mode-btn" id="btnInversion" onclick="setModo('inversion')"><span class="mode-btn-icon">📊</span>
+          Inversión</button>
+      </div>
+    </div>
+
+    <div class="main-grid">
+      <!-- PANEL IZQUIERDO -->
+      <div style="display:flex; flex-direction:column; gap:16px;">
+
+        <!-- ══ MODO PRÉSTAMO ══ -->
+        <div id="panelPrestamo" style="display:flex; flex-direction:column; gap:16px;">
+
+          <!-- MONTO -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">💰</div>
+              <div class="card-title">Monto del crédito</div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Capital prestado (COP)</label>
+                <div class="input-wrap">
+                  <span class="prefix">$</span>
+                  <input class="has-prefix" type="number" id="monto" value="5000000" min="1" step="1000"
+                    placeholder="5 000 000" oninput="calcularAuto()" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TASA -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">📈</div>
+              <div class="card-title">Tasa de interés</div>
+            </div>
+            <div class="card-body">
+
+              <div class="field">
+                <label class="field-label">Tipo de tasa</label>
+                <select id="tipoTasa" onchange="calcularAuto()">
+                  <optgroup label="── Efectivas ──">
+                    <option value="EA">Efectiva Anual (EA)</option>
+                    <option value="ES">Efectiva Semestral (ES)</option>
+                    <option value="ECU">Efectiva Cuatrimestral (ECU)</option>
+                    <option value="ET">Efectiva Trimestral (ET)</option>
+                    <option value="EB">Efectiva Bimestral (EB)</option>
+                    <option value="EM" selected>Efectiva Mensual (EM)</option>
+                    <option value="EQ">Efectiva Quincenal (EQ)</option>
+                    <option value="ED">Efectiva Diaria (ED)</option>
+                  </optgroup>
+                  <optgroup label="── Nominales  (i = j/m) ──">
+                    <option value="NA">Nominal Anual (NA)</option>
+                    <option value="NS">Nominal Semestral (NS)</option>
+                    <option value="NCU">Nominal Cuatrimestral (NCU)</option>
+                    <option value="NT">Nominal Trimestral (NT)</option>
+                    <option value="NB">Nominal Bimestral (NB)</option>
+                    <option value="NM">Nominal Mensual (NM)</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- SLIDER DE TASA -->
+              <div class="field">
+                <label class="field-label" style="display:flex; justify-content:space-between; align-items:center;">
+                  <span>Valor de la tasa</span>
+                  <span class="live-dot">EN VIVO</span>
+                </label>
+                <div class="slider-wrap">
+                  <div class="slider-top">
+                    <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--text3);">Desliza o escribe
+                    </div>
+                    <div class="slider-badge" id="sliderBadge">2.000%</div>
+                  </div>
+                  <input type="range" id="tasaSlider" min="0.001" max="100" step="0.001" value="2"
+                    oninput="onSliderMove(this.value)" />
+                  <div class="slider-minmax"><span>0.001%</span><span>100%</span></div>
+                  <div class="slider-input-row">
+                    <input style="flex:1" type="number" id="valorTasa" value="2" step="0.001" min="0.001" max="99.999"
+                      placeholder="2.0" oninput="onManualType(this.value)" />
+                    <span class="slider-unit">%</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- PLAZO -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">📅</div>
+              <div class="card-title">Plazo del crédito</div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Cantidad y unidad</label>
+                <div class="pair">
+                  <input type="number" id="plazo" value="24" min="1" step="1" oninput="calcularAuto()" />
+                  <select id="unidadPlazo" onchange="calcularAuto()">
+                    <option value="dias">Días</option>
+                    <option value="quincenas">Quincenas</option>
+                    <option value="meses" selected>Meses</option>
+                    <option value="bimestres">Bimestres</option>
+                    <option value="trimestres">Trimestres</option>
+                    <option value="cuatrimestres">Cuatrimestres</option>
+                    <option value="semestres">Semestres</option>
+                    <option value="anios">Años</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- FORMA DE PAGO -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">💳</div>
+              <div class="card-title">Forma de pago</div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Frecuencia de cuotas</label>
+                <select id="frecPago" onchange="calcularAuto()">
+                  <optgroup label="── Vencido ──">
+                    <option value="diario">Diaria</option>
+                    <option value="quincenal">Quincenal</option>
+                    <option value="mensual" selected>Mensual</option>
+                    <option value="bimestral">Bimestral</option>
+                    <option value="trimestral">Trimestral</option>
+                    <option value="cuatrimestral">Cuatrimestral</option>
+                    <option value="semestral">Semestral</option>
+                    <option value="anual">Anual</option>
+                  </optgroup>
+                  <optgroup label="── Anticipado ──">
+                    <option value="diario_ant">Diaria anticipada</option>
+                    <option value="quincenal_ant">Quincenal anticipada</option>
+                    <option value="mensual_ant">Mensual anticipada</option>
+                    <option value="bimestral_ant">Bimestral anticipada</option>
+                    <option value="trimestral_ant">Trimestral anticipada</option>
+                    <option value="cuatrimestral_ant">Cuatrimestral anticipada</option>
+                    <option value="semestral_ant">Semestral anticipada</option>
+                    <option value="anual_ant">Anual anticipada</option>
+                  </optgroup>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="error-msg" id="errorMsg"></div>
+
+        </div><!-- /panelPrestamo -->
+
+        <!-- ══ MODO INVERSIÓN ══ -->
+        <div id="panelInversion" style="display:none; flex-direction:column; gap:16px;">
+
+          <!-- TIPO DE INVERSIÓN -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">🎯</div>
+              <div class="card-title">Tipo de inversión</div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">¿Cómo vas a invertir?</label>
+                <div class="inv-type-toggle">
+                  <button class="inv-type-btn active" id="btnCapUnico" onclick="setTipoInv('unico')">
+                    <span style="font-size:18px;">💰</span>
+                    <span class="inv-type-label">Capital único</span>
+                    <span class="inv-type-sub">Depositas una vez al inicio</span>
+                  </button>
+                  <button class="inv-type-btn" id="btnAportes" onclick="setTipoInv('aportes')">
+                    <span style="font-size:18px;">🔁</span>
+                    <span class="inv-type-label">Aportes periódicos</span>
+                    <span class="inv-type-sub">Ahorras una cuota cada período</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MONTO INVERSIÓN -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">💵</div>
+              <div class="card-title" id="iMontoTitle">Monto a invertir</div>
+            </div>
+            <div class="card-body">
+              <div class="field" id="iMontoField">
+                <label class="field-label">Capital inicial (COP)</label>
+                <div class="input-wrap">
+                  <span class="prefix">$</span>
+                  <input class="has-prefix" type="number" id="iMonto" value="5000000" min="1" step="1000"
+                    placeholder="5 000 000" oninput="calcularInversion()" />
+                </div>
+              </div>
+              <div class="field" id="iAporteField" style="display:none;">
+                <label class="field-label">Aporte por período (COP)</label>
+                <div class="input-wrap">
+                  <span class="prefix">$</span>
+                  <input class="has-prefix" type="number" id="iAporte" value="500000" min="1" step="1000"
+                    placeholder="500 000" oninput="calcularInversion()" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TASA INVERSIÓN -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">📈</div>
+              <div class="card-title">Tasa de rendimiento</div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Tipo de tasa</label>
+                <select id="iTipoTasa" onchange="calcularInversion()">
+                  <optgroup label="── Efectivas ──">
+                    <option value="EA">Efectiva Anual (EA)</option>
+                    <option value="ES">Efectiva Semestral (ES)</option>
+                    <option value="ECU">Efectiva Cuatrimestral (ECU)</option>
+                    <option value="ET">Efectiva Trimestral (ET)</option>
+                    <option value="EB">Efectiva Bimestral (EB)</option>
+                    <option value="EM" selected>Efectiva Mensual (EM)</option>
+                    <option value="EQ">Efectiva Quincenal (EQ)</option>
+                    <option value="ED">Efectiva Diaria (ED)</option>
+                  </optgroup>
+                  <optgroup label="── Nominales  (i = j/m) ──">
+                    <option value="NA">Nominal Anual (NA)</option>
+                    <option value="NS">Nominal Semestral (NS)</option>
+                    <option value="NCU">Nominal Cuatrimestral (NCU)</option>
+                    <option value="NT">Nominal Trimestral (NT)</option>
+                    <option value="NB">Nominal Bimestral (NB)</option>
+                    <option value="NM">Nominal Mensual (NM)</option>
+                  </optgroup>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field-label" style="display:flex; justify-content:space-between; align-items:center;">
+                  <span>Valor de la tasa</span>
+                  <span class="live-dot">EN VIVO</span>
+                </label>
+                <div class="slider-wrap">
+                  <div class="slider-top">
+                    <div style="font-family:'DM Mono',monospace; font-size:10px; color:var(--text3);">Desliza o escribe
+                    </div>
+                    <div class="slider-badge" id="iSliderBadge">2.000%</div>
+                  </div>
+                  <input type="range" id="iTasaSlider" min="0.001" max="100" step="0.001" value="2"
+                    oninput="onISliderMove(this.value)" />
+                  <div class="slider-minmax"><span>0.001%</span><span>100%</span></div>
+                  <div class="slider-input-row">
+                    <input style="flex:1" type="number" id="iValorTasa" value="2" step="0.001" min="0.001" max="99.999"
+                      placeholder="2.0" oninput="onIManualType(this.value)" />
+                    <span class="slider-unit">%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLAZO INVERSIÓN -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">📅</div>
+              <div class="card-title">Plazo de la inversión</div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Cantidad y unidad</label>
+                <div class="pair">
+                  <input type="number" id="iPlazo" value="24" min="1" step="1" oninput="calcularInversion()" />
+                  <select id="iUnidadPlazo" onchange="calcularInversion()">
+                    <option value="dias">Días</option>
+                    <option value="quincenas">Quincenas</option>
+                    <option value="meses" selected>Meses</option>
+                    <option value="bimestres">Bimestres</option>
+                    <option value="trimestres">Trimestres</option>
+                    <option value="cuatrimestres">Cuatrimestres</option>
+                    <option value="semestres">Semestres</option>
+                    <option value="anios">Años</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CAPITALIZACIÓN INVERSIÓN -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-icon">🔄</div>
+              <div class="card-title">Frecuencia de capitalización</div>
+            </div>
+            <div class="card-body">
+              <div class="field">
+                <label class="field-label">Capitalizar cada</label>
+                <select id="iFrecCap" onchange="calcularInversion()">
+                  <option value="diario">Diaria</option>
+                  <option value="quincenal">Quincenal</option>
+                  <option value="mensual" selected>Mensual</option>
+                  <option value="bimestral">Bimestral</option>
+                  <option value="trimestral">Trimestral</option>
+                  <option value="cuatrimestral">Cuatrimestral</option>
+                  <option value="semestral">Semestral</option>
+                  <option value="anual">Anual</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="error-msg" id="iErrorMsg"></div>
+
+        </div><!-- /panelInversion -->
+
+      </div><!-- /left panel -->
+
+      <!-- PANEL DERECHO -->
+      <div>
+        <!-- placeholder préstamo -->
+        <div id="placeholder"
+          style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:420px; border:1px dashed var(--border); border-radius:var(--r2); color:var(--text3); text-align:center; gap:14px;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+            opacity="0.3">
+            <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+          <div style="font-family:'DM Mono',monospace; font-size:12px; line-height:1.8; max-width:200px;">Mueve el
+            slider de tasa<br>o ajusta cualquier campo<br><span style="color:var(--accent)">— actualiza al instante
+              —</span></div>
+        </div>
+
+        <!-- placeholder inversión -->
+        <div id="iPlaceholder"
+          style="display:none; flex-direction:column; align-items:center; justify-content:center; height:420px; border:1px dashed var(--border); border-radius:var(--r2); color:var(--text3); text-align:center; gap:14px;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+            opacity="0.3">
+            <path d="M3 3v18h18" />
+            <path d="m7 16 4-4 4 4 4-6" />
+          </svg>
+          <div style="font-family:'DM Mono',monospace; font-size:12px; line-height:1.8; max-width:200px;">Ingresa tu
+            capital<br>y ajusta la tasa<br><span style="color:var(--accent)">— tus ganancias al instante —</span></div>
+        </div>
+
+        <div class="results-panel" id="results">
+
+          <div class="metrics-grid">
+            <div class="metric">
+              <div class="metric-label">Cuota</div>
+              <div class="metric-value" id="mCuota">—</div>
+              <div class="metric-sub" id="mCuotaSub">por período</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">N° de cuotas</div>
+              <div class="metric-value" id="mN">—</div>
+              <div class="metric-sub" id="mNSub">períodos</div>
+            </div>
+            <div class="metric gold">
+              <div class="metric-label">Total pagado</div>
+              <div class="metric-value" id="mTotal">—</div>
+              <div class="metric-sub">capital + intereses</div>
+            </div>
+            <div class="metric red">
+              <div class="metric-label">Intereses totales</div>
+              <div class="metric-value" id="mIntereses">—</div>
+              <div class="metric-sub" id="mIntPct">% del capital</div>
+            </div>
+          </div>
+
+          <div
+            style="background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:12px 16px; margin-bottom:14px; display:flex; gap:24px; flex-wrap:wrap;">
+            <div>
+              <div
+                style="font-family:'DM Mono',monospace; font-size:10px; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">
+                Tasa EA equivalente</div>
+              <div style="font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--accent);"
+                id="mEA">—</div>
+            </div>
+            <div>
+              <div
+                style="font-family:'DM Mono',monospace; font-size:10px; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">
+                Tasa por período</div>
+              <div style="font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--blue);" id="mIP">—
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <div class="chart-title">Composición de cuotas — Capital vs Interés (tiempo real)</div>
+            <div class="chart-bars" id="chartBars"></div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--accent3)"></div>Abono capital
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--gold)"></div>Interés pagado
+              </div>
+            </div>
+          </div>
+
+          <div class="conversion-box">
+            <div class="conv-header" onclick="toggleConv(this)">
+              <div class="conv-title">▷ Proceso de conversión de tasas</div>
+              <div class="conv-arrow">▼</div>
+            </div>
+            <div class="conv-body" id="convBody"></div>
+          </div>
+
+          <div class="table-section">
+            <button class="table-toggle-btn" onclick="toggleTable(this, 'tableWrap')">
+              <span>Ver tabla de amortización completa</span>
+              <span>▼</span>
+            </button>
+            <div class="table-wrap" id="tableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Saldo inicial</th>
+                    <th>Interés</th>
+                    <th>Abono capital</th>
+                    <th>Cuota</th>
+                    <th>Saldo final</th>
+                  </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div><!-- /results préstamo -->
+
+        <!-- RESULTADOS INVERSIÓN -->
+        <div class="results-panel" id="iResults">
+
+          <!-- métricas principales -->
+          <div class="metrics-grid" style="grid-template-columns:1fr 1fr;">
+            <div class="metric" style="grid-column:1/-1;">
+              <div class="metric-label">Valor futuro total</div>
+              <div class="metric-value" id="iMFuturo" style="font-size:28px; color:var(--blue);">—</div>
+              <div class="metric-sub">capital + intereses acumulados</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Ganancia neta</div>
+              <div class="metric-value" id="iMGanancia" style="color:var(--accent);">—</div>
+              <div class="metric-sub" id="iMGanPct">% sobre lo aportado</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label" id="iMLabelAportado">Capital inicial</div>
+              <div class="metric-value" id="iMAportado">—</div>
+              <div class="metric-sub" id="iMNSub">períodos</div>
+            </div>
+            <div class="metric" style="grid-column:1/-1;">
+              <div class="metric-label">N° de períodos</div>
+              <div class="metric-value" id="iMN">—</div>
+              <div class="metric-sub" id="iMNSub2">períodos</div>
+            </div>
+          </div>
+
+          <!-- tasas equivalentes -->
+          <div
+            style="background:var(--bg3); border:1px solid var(--border); border-radius:var(--r); padding:12px 16px; margin-bottom:14px; display:flex; gap:24px; flex-wrap:wrap;">
+            <div>
+              <div
+                style="font-family:'DM Mono',monospace; font-size:10px; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">
+                Tasa EA equivalente</div>
+              <div style="font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--accent);"
+                id="iMEA">—</div>
+            </div>
+            <div>
+              <div
+                style="font-family:'DM Mono',monospace; font-size:10px; color:var(--text3); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">
+                Tasa por período</div>
+              <div style="font-family:'Syne',sans-serif; font-size:16px; font-weight:700; color:var(--blue);" id="iMIP">
+                —</div>
+            </div>
+          </div>
+
+          <!-- gráfica de crecimiento -->
+          <div class="chart-section">
+            <div class="chart-title">Crecimiento del capital período a período</div>
+            <div class="chart-bars" id="iChartBars"></div>
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--blue)"></div>Capital acumulado
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background:var(--gold)"></div>Interés del período
+              </div>
+            </div>
+          </div>
+
+          <!-- proceso de conversión -->
+          <div class="conversion-box">
+            <div class="conv-header" onclick="toggleConv(this)">
+              <div class="conv-title">▷ Proceso de conversión de tasas</div>
+              <div class="conv-arrow">▼</div>
+            </div>
+            <div class="conv-body" id="iConvBody"></div>
+          </div>
+
+          <!-- tabla de capitalización -->
+          <div class="table-section">
+            <button class="table-toggle-btn" onclick="toggleTable(this, 'iTableWrap')">
+              <span>Ver tabla de capitalización completa</span>
+              <span>▼</span>
+            </button>
+            <div class="table-wrap" id="iTableWrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Saldo inicial</th>
+                    <th>Interés ganado</th>
+                    <th>Saldo final</th>
+                    <th>Ganancia acum.</th>
+                  </tr>
+                </thead>
+                <tbody id="iTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div><!-- /iResults -->
+      </div><!-- /panel derecho -->
+    </div><!-- /main-grid -->
+  </div><!-- /page -->
+
+  <footer style="position:relative; z-index:1;">
+    <div class="footer-text">SimFinanciero — Ingeniería Económica 302</div>
+    <div class="footer-text">Autores: Julian Cediel, Sergio Bogota, Andres Franco, Alejandro Bernal</div>
+  </footer>
+
+  <script>
+    const fmt = v => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(v);
+    const fmtP = (v, d = 6) => (v * 100).toFixed(d) + '%';
+
+    const frecAnio = {
+      diario: 365, quincenal: 24, mensual: 12, bimestral: 6, trimestral: 4, cuatrimestral: 3, semestral: 2, anual: 1,
+      diario_ant: 365, quincenal_ant: 24, mensual_ant: 12, bimestral_ant: 6, trimestral_ant: 4, cuatrimestral_ant: 3, semestral_ant: 2, anual_ant: 1
+    };
+    const frecNombre = {
+      diario: 'Diaria', quincenal: 'Quincenal', mensual: 'Mensual', bimestral: 'Bimestral', trimestral: 'Trimestral', cuatrimestral: 'Cuatrimestral', semestral: 'Semestral', anual: 'Anual',
+      diario_ant: 'Diaria Ant.', quincenal_ant: 'Quincenal Ant.', mensual_ant: 'Mensual Ant.', bimestral_ant: 'Bimestral Ant.', trimestral_ant: 'Trimestral Ant.', cuatrimestral_ant: 'Cuatrimestral Ant.', semestral_ant: 'Semestral Ant.', anual_ant: 'Anual Ant.'
+    };
+    const diasUnidad = { dias: 1, quincenas: 15, meses: 30, bimestres: 60, trimestres: 90, cuatrimestres: 120, semestres: 180, anios: 360 };
+    const diasFrec = {
+      diario: 1, quincenal: 15, mensual: 30, bimestral: 60, trimestral: 90, cuatrimestral: 120, semestral: 180, anual: 360,
+      diario_ant: 1, quincenal_ant: 15, mensual_ant: 30, bimestral_ant: 60, trimestral_ant: 90, cuatrimestral_ant: 120, semestral_ant: 180, anual_ant: 360
+    };
+    const esAnticipado = f => f.endsWith('_ant');
+
+    /* ── Slider sync ── */
+    function onSliderMove(val) {
+      const v = parseFloat(val);
+      document.getElementById('valorTasa').value = v;
+      updateBadge(v);
+      updateTrack(v);
+      calcularAuto();
+    }
+
+    function onManualType(val) {
+      const v = parseFloat(val);
+      if (isNaN(v) || v <= 0) return;
+      const clamped = Math.min(v, 100);
+      document.getElementById('tasaSlider').value = clamped;
+      updateBadge(v);
+      updateTrack(clamped);
+      calcularAuto();
+    }
+
+    function updateBadge(v) {
+      document.getElementById('sliderBadge').textContent = parseFloat(v).toFixed(3) + '%';
+    }
+
+    function updateTrack(v) {
+      const slider = document.getElementById('tasaSlider');
+      const min = parseFloat(slider.min), max = parseFloat(slider.max);
+      const pct = ((v - min) / (max - min)) * 100;
+      slider.style.background = `linear-gradient(to right, var(--accent3) 0%, var(--accent) ${pct}%, var(--bg4) ${pct}%)`;
+    }
+
+    /* ── Motor de conversión ──
+       Para NOMINALES se usa la fórmula simple i = j / m
+       (j = tasa nominal, m = número de sub-períodos por año del tipo elegido)
+       Luego esa tasa periódica se lleva a EA y de EA al período de pago.
+    */
+    function tasaAEfectivaPeriodo(tipo, valor, frecPago) {
+      const j = valor / 100;
+      const frecBase = frecPago.replace('_ant', '');
+      const fPA = frecAnio[frecBase];
+      let iP, EA;
+      const steps = [];
+
+      /* ECU = cuatrimestral (3 períodos/año), el resto igual */
+      const efectivas = { EA: 1, ES: 2, ECU: 3, ET: 4, EB: 6, EM: 12, EQ: 24, ED: 365 };
+      const nominalesM = { NA: 1, NS: 2, NCU: 3, NT: 4, NB: 6, NM: 12 };
+
+      if (tipo in efectivas) {
+        const n = efectivas[tipo];
+        EA = n === 1 ? j : Math.pow(1 + j, n) - 1;
+        steps.push(n === 1
+          ? `EA directa: ${fmtP(j)}`
+          : `${tipo} → EA: (1 + ${fmtP(j)})^${n} − 1 = ${fmtP(EA)}`);
+
+      } else if (tipo in nominalesM) {
+        const m = nominalesM[tipo];
+        const iSub = j / m;
+        EA = Math.pow(1 + iSub, m) - 1;
+        const nm = { NA: 'Anual', NS: 'Semestral', NCU: 'Cuatrimestral', NT: 'Trimestral', NB: 'Bimestral', NM: 'Mensual' }[tipo];
+        steps.push(`Nominal ${nm}: i = j/m = ${fmtP(j)} ÷ ${m} = ${fmtP(iSub)}`);
+        steps.push(`EA: (1 + ${fmtP(iSub)})^${m} − 1 = ${fmtP(EA)}`);
+      } else {
+        throw new Error('Tipo de tasa no reconocido.');
+      }
+
+      // EA → tasa por período de pago
+      iP = Math.pow(1 + EA, 1 / fPA) - 1;
+      steps.push(`EA → período ${frecNombre[frecBase]}: (1 + ${fmtP(EA)})^(1/${fPA}) − 1 = ${fmtP(iP)}`);
+
+      return { iP, EA, steps };
+    }
+
+    function toggleConv(header) {
+      header.nextElementSibling.classList.toggle('open');
+      header.querySelector('.conv-arrow').classList.toggle('open');
+    }
+
+    let barEls = [];
+    let firstRun = true;
+
+    function flash(id, val) {
+      const el = document.getElementById(id);
+      el.textContent = val;
+      el.classList.remove('flash');
+      void el.offsetWidth;
+      el.classList.add('flash');
+    }
+
+    function calcularAuto() {
+      const errorEl = document.getElementById('errorMsg');
+      errorEl.classList.remove('show');
+      try {
+        const monto = parseFloat(document.getElementById('monto').value);
+        const valorTasa = parseFloat(document.getElementById('valorTasa').value);
+        const tipo = document.getElementById('tipoTasa').value;
+        const unidad = document.getElementById('unidadPlazo').value;
+        const plazo = parseInt(document.getElementById('plazo').value);
+        const frecPago = document.getElementById('frecPago').value;
+
+        if (!monto || monto <= 0 || !valorTasa || valorTasa <= 0 || !plazo || plazo <= 0) return;
+
+        const { iP, EA, steps } = tasaAEfectivaPeriodo(tipo, valorTasa, frecPago);
+
+        const totalDias = plazo * diasUnidad[unidad];
+        const frecBase = frecPago.replace('_ant', '');
+        const anticipado = esAnticipado(frecPago);
+        const n = Math.round(totalDias / diasFrec[frecBase]);
+        if (n < 1) throw new Error('Plazo demasiado corto para la frecuencia de pago elegida.');
+
+        steps.push(`Plazo: ${plazo} ${unidad} = ${totalDias} días ÷ ${diasFrec[frecBase]} = ${n} cuotas`);
+
+        let cuota;
+        if (anticipado) {
+          // Anualidad anticipada: A = (P * i) / ((1 - (1+i)^-n) * (1+i))
+          cuota = (monto * iP) / ((1 - Math.pow(1 + iP, -n)) * (1 + iP));
+          steps.push(`Anualidad ANTICIPADA: A = (P·i) / ((1−(1+i)^−n)·(1+i)) = ${fmt(cuota)}`);
+        } else {
+          // Anualidad vencida: A = (P * i) / (1 - (1+i)^-n)
+          cuota = (monto * iP) / (1 - Math.pow(1 + iP, -n));
+          steps.push(`Anualidad vencida: A = (P·i) / (1−(1+i)^−n) = ${fmt(cuota)}`);
+        }
+        const totalPagado = cuota * n;
+        const totalInt = totalPagado - monto;
+
+        flash('mCuota', fmt(cuota));
+        flash('mN', String(n));
+        flash('mTotal', fmt(totalPagado));
+        flash('mIntereses', fmt(totalInt));
+        document.getElementById('mCuotaSub').textContent = frecNombre[frecPago];
+        document.getElementById('mNSub').textContent = `cuotas ${frecNombre[frecBase].toLowerCase()}s`;
+        document.getElementById('mIntPct').textContent = ((totalInt / monto) * 100).toFixed(1) + '% del capital';
+        document.getElementById('mEA').textContent = fmtP(EA, 4) + ' EA';
+        document.getElementById('mIP').textContent = fmtP(iP, 6) + ' / período';
+
+        document.getElementById('convBody').innerHTML = steps.map((s, i) =>
+          `<div class="conv-step"><div class="conv-step-n">${i + 1}</div><div>${s}</div></div>`
+        ).join('');
+
+        // Amortización
+        let saldo = monto;
+        const capitals = [], intereses = [];
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = '';
+        for (let i = 1; i <= n; i++) {
+          let intP, abonoK;
+          if (anticipado) {
+            // En pago anticipado el interés se descuenta al inicio del período
+            // sobre el saldo que queda después de la cuota anticipada
+            const saldoPostCuota = saldo - cuota;
+            intP = saldoPostCuota * iP;
+            abonoK = cuota - intP;
+            saldo -= abonoK;
+          } else {
+            intP = saldo * iP;
+            abonoK = cuota - intP;
+            saldo -= abonoK;
+          }
+          if (saldo < 0.5) saldo = 0;
+          capitals.push(abonoK);
+          intereses.push(intP);
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${i}</td><td>${fmt(saldo + abonoK)}</td><td class="gold">${fmt(intP)}</td><td class="green">${fmt(abonoK)}</td><td>${fmt(cuota)}</td><td>${fmt(saldo)}</td>`;
+          tbody.appendChild(tr);
+        }
+
+        // Gráfico dinámico
+        const maxSamples = 44;
+        const step = Math.max(1, Math.floor(n / maxSamples));
+        const sampledC = [], sampledI = [];
+        for (let i = 0; i < n; i += step) { sampledC.push(capitals[i]); sampledI.push(intereses[i]); }
+        const maxVal = Math.max(...sampledC.map((c, i) => c + sampledI[i]));
+        const barsEl = document.getElementById('chartBars');
+
+        if (firstRun || barEls.length !== sampledC.length) {
+          barsEl.innerHTML = '';
+          barEls = [];
+          sampledC.forEach(() => {
+            const wrap = document.createElement('div');
+            wrap.className = 'bar-wrap';
+            const bI = document.createElement('div'); bI.className = 'bar interes';
+            const bC = document.createElement('div'); bC.className = 'bar capital';
+            wrap.appendChild(bI); wrap.appendChild(bC);
+            barsEl.appendChild(wrap);
+            barEls.push({ bI, bC });
+          });
+          firstRun = false;
+        }
+
+        sampledC.forEach((c, i) => {
+          barEls[i].bC.style.height = (c / maxVal * 86) + 'px';
+          barEls[i].bI.style.height = (sampledI[i] / maxVal * 86) + 'px';
+        });
+
+        document.getElementById('placeholder').style.display = 'none';
+        document.getElementById('results').classList.add('show');
+
+      } catch (e) {
+        errorEl.textContent = e.message;
+        errorEl.classList.add('show');
+      }
+    }
+
+    // Init
+    updateTrack(2);
+    calcularAuto();
+
+    /* ══════════════════════════════════════
+       MODO TOGGLE
+    ══════════════════════════════════════ */
+    let modoActual = 'prestamo';
+
+    function setModo(modo) {
+      modoActual = modo;
+      const esPrestamo = modo === 'prestamo';
+
+      document.getElementById('btnPrestamo').classList.toggle('active', esPrestamo);
+      document.getElementById('btnInversion').classList.toggle('active', !esPrestamo);
+
+      document.getElementById('panelPrestamo').style.display = esPrestamo ? 'flex' : 'none';
+      document.getElementById('panelInversion').style.display = esPrestamo ? 'none' : 'flex';
+
+      // resultados
+      if (esPrestamo) {
+        document.getElementById('iResults').classList.remove('show');
+        document.getElementById('iPlaceholder').style.display = 'none';
+        document.getElementById('heroTitle').innerHTML = 'Créditos con <em>conversión<br>real de tasas</em>';
+        document.getElementById('heroSub').textContent = 'Desliza la tasa y ve cómo cambia todo en tiempo real — el motor convierte cualquier tipo de tasa al período correcto automáticamente.';
+        calcularAuto();
+      } else {
+        document.getElementById('results').classList.remove('show');
+        document.getElementById('placeholder').style.display = 'none';
+        document.getElementById('heroTitle').innerHTML = 'Inversiones con <em>rendimiento<br>real de tasas</em>';
+        document.getElementById('heroSub').textContent = 'Ingresa tu capital, la tasa y el plazo — calcula cuánto ganarás con interés compuesto, período a período.';
+        calcularInversion();
+      }
+    }
+
+    /* ══════════════════════════════════════
+       INVERSIÓN — slider sync
+    ══════════════════════════════════════ */
+    function onISliderMove(val) {
+      const v = parseFloat(val);
+      document.getElementById('iValorTasa').value = v;
+      document.getElementById('iSliderBadge').textContent = v.toFixed(3) + '%';
+      const slider = document.getElementById('iTasaSlider');
+      const min = parseFloat(slider.min), max = parseFloat(slider.max);
+      const pct = ((v - min) / (max - min)) * 100;
+      slider.style.background = `linear-gradient(to right, var(--accent3) 0%, var(--accent) ${pct}%, var(--bg4) ${pct}%)`;
+      calcularInversion();
+    }
+
+    function onIManualType(val) {
+      const v = parseFloat(val);
+      if (isNaN(v) || v <= 0) return;
+      const clamped = Math.min(v, 100);
+      document.getElementById('iTasaSlider').value = clamped;
+      document.getElementById('iSliderBadge').textContent = v.toFixed(3) + '%';
+      calcularInversion();
+    }
+
+    /* ══════════════════════════════════════
+       TIPO DE INVERSIÓN toggle
+    ══════════════════════════════════════ */
+    let tipoInv = 'unico'; // 'unico' | 'aportes'
+
+    function setTipoInv(tipo) {
+      tipoInv = tipo;
+      const esUnico = tipo === 'unico';
+      document.getElementById('btnCapUnico').classList.toggle('active', esUnico);
+      document.getElementById('btnAportes').classList.toggle('active', !esUnico);
+      document.getElementById('iMontoField').style.display = esUnico ? '' : 'none';
+      document.getElementById('iAporteField').style.display = esUnico ? 'none' : '';
+      document.getElementById('iMontoTitle').textContent = esUnico ? 'Monto a invertir' : 'Aporte por período';
+      calcularInversion();
+    }
+
+    /* ══════════════════════════════════════
+       INVERSIÓN — cálculo principal
+    ══════════════════════════════════════ */
+    let iBarEls = [], iFirstRun = true;
+
+    function calcularInversion() {
+      const iErrEl = document.getElementById('iErrorMsg');
+      iErrEl.classList.remove('show');
+      try {
+        const valorTasa = parseFloat(document.getElementById('iValorTasa').value);
+        const tipo = document.getElementById('iTipoTasa').value;
+        const unidad = document.getElementById('iUnidadPlazo').value;
+        const plazo = parseInt(document.getElementById('iPlazo').value);
+        const frecCap = document.getElementById('iFrecCap').value;
+
+        const esUnico = tipoInv === 'unico';
+        const P = esUnico ? parseFloat(document.getElementById('iMonto').value) : 0;
+        const A = !esUnico ? parseFloat(document.getElementById('iAporte').value) : 0;
+        const montoRef = esUnico ? P : A;
+
+        if (!montoRef || montoRef <= 0 || !valorTasa || valorTasa <= 0 || !plazo || plazo <= 0) return;
+
+        const { iP, EA, steps } = tasaAEfectivaPeriodo(tipo, valorTasa, frecCap);
+
+        const totalDias = plazo * diasUnidad[unidad];
+        const n = Math.round(totalDias / diasFrec[frecCap]);
+        if (n < 1) throw new Error('Plazo demasiado corto para la frecuencia elegida.');
+
+        steps.push(`Plazo: ${plazo} ${unidad} = ${totalDias} días ÷ ${diasFrec[frecCap]} = ${n} períodos`);
+
+        // tabla período a período
+        const saldos = [], interesesP = [];
+        const tbody = document.getElementById('iTableBody');
+        tbody.innerHTML = '';
+        let gananciaAcum = 0;
+        let VF, totalAportado;
+
+        if (esUnico) {
+          // VF = P·(1+i)^n
+          steps.push(`VF = P·(1 + i)^n = ${fmt(P)}·(1 + ${fmtP(iP)})^${n} = ${fmt(P * Math.pow(1 + iP, n))}`);
+          totalAportado = P;
+          let saldo = P;
+          for (let i = 1; i <= n; i++) {
+            const intGanado = saldo * iP;
+            saldo += intGanado;
+            gananciaAcum += intGanado;
+            saldos.push(saldo);
+            interesesP.push(intGanado);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${i}</td><td>${fmt(saldo - intGanado)}</td><td class="green">${fmt(intGanado)}</td><td style="color:var(--blue)">${fmt(saldo)}</td><td class="gold">${fmt(gananciaAcum)}</td>`;
+            tbody.appendChild(tr);
+          }
+          VF = saldos[saldos.length - 1];
+
+        } else {
+          // Anualidad de VF: VF = A · ((1+i)^n − 1) / i
+          const VFanualidad = A * (Math.pow(1 + iP, n) - 1) / iP;
+          steps.push(`VF = A·((1+i)^n − 1)/i = ${fmt(A)}·((1+${fmtP(iP)})^${n}−1)/${fmtP(iP)} = ${fmt(VFanualidad)}`);
+          totalAportado = A * n;
+          let saldo = 0;
+          for (let i = 1; i <= n; i++) {
+            const intGanado = saldo * iP;
+            saldo = saldo + intGanado + A; // capitaliza + nuevo aporte
+            gananciaAcum = saldo - (A * i);
+            saldos.push(saldo);
+            interesesP.push(intGanado);
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${i}</td><td>${fmt(saldo - intGanado - A)}</td><td class="green">${fmt(intGanado)}</td><td style="color:var(--blue)">${fmt(saldo)}</td><td class="gold">${fmt(gananciaAcum)}</td>`;
+            tbody.appendChild(tr);
+          }
+          VF = saldos[saldos.length - 1];
+        }
+
+        const ganancia = VF - totalAportado;
+
+        // flash resultados
+        const flashI = (id, val) => {
+          const el = document.getElementById(id);
+          el.textContent = val;
+          el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+        };
+        flashI('iMFuturo', fmt(VF));
+        flashI('iMGanancia', fmt(ganancia));
+        flashI('iMN', String(n));
+        document.getElementById('iMGanPct').textContent = ((ganancia / totalAportado) * 100).toFixed(2) + '% sobre lo aportado';
+        document.getElementById('iMNSub').textContent = `períodos ${frecNombre[frecCap].toLowerCase()}s`;
+        document.getElementById('iMNSub2').textContent = `períodos ${frecNombre[frecCap].toLowerCase()}s`;
+        document.getElementById('iMEA').textContent = fmtP(EA, 4) + ' EA';
+        document.getElementById('iMIP').textContent = fmtP(iP, 6) + ' / período';
+
+        // etiqueta total aportado
+        const labelAp = document.getElementById('iMLabelAportado');
+        if (labelAp) labelAp.textContent = esUnico ? 'Capital inicial' : 'Total aportado';
+        const valAp = document.getElementById('iMAportado');
+        if (valAp) { valAp.textContent = fmt(totalAportado); valAp.classList.remove('flash'); void valAp.offsetWidth; valAp.classList.add('flash'); }
+
+        document.getElementById('iConvBody').innerHTML = steps.map((s, i) =>
+          `<div class="conv-step"><div class="conv-step-n">${i + 1}</div><div>${s}</div></div>`
+        ).join('');
+
+        // Gráfico
+        const maxSamples = 44;
+        const step2 = Math.max(1, Math.floor(n / maxSamples));
+        const sampledS = [], sampledI2 = [];
+        for (let i = 0; i < n; i += step2) { sampledS.push(saldos[i]); sampledI2.push(interesesP[i]); }
+        const maxVal2 = Math.max(...sampledS);
+        const barsEl2 = document.getElementById('iChartBars');
+
+        if (iFirstRun || iBarEls.length !== sampledS.length) {
+          barsEl2.innerHTML = '';
+          iBarEls = [];
+          sampledS.forEach(() => {
+            const wrap = document.createElement('div'); wrap.className = 'bar-wrap';
+            const bS = document.createElement('div'); bS.className = 'bar capital'; bS.style.background = 'var(--blue)';
+            const bI2 = document.createElement('div'); bI2.className = 'bar interes';
+            wrap.appendChild(bI2); wrap.appendChild(bS);
+            barsEl2.appendChild(wrap);
+            iBarEls.push({ bS, bI2 });
+          });
+          iFirstRun = false;
+        }
+
+        sampledS.forEach((s, i) => {
+          iBarEls[i].bS.style.height = ((s - sampledI2[i]) / maxVal2 * 86) + 'px';
+          iBarEls[i].bI2.style.height = (sampledI2[i] / maxVal2 * 86) + 'px';
+        });
+
+        document.getElementById('iPlaceholder').style.display = 'none';
+        document.getElementById('iResults').classList.add('show');
+
+      } catch (e) {
+        iErrEl.textContent = e.message;
+        iErrEl.classList.add('show');
+      }
+    }
+
+    function toggleTable(btn, wrId) {
+      const wrapId = wrId || 'tableWrap';
+      const wrap = document.getElementById(wrapId);
+      const open = wrap.classList.toggle('show');
+      btn.querySelector('span:first-child').textContent = open ? 'Ocultar tabla' : (wrapId === 'iTableWrap' ? 'Ver tabla de capitalización completa' : 'Ver tabla de amortización completa');
+      btn.querySelector('span:last-child').textContent = open ? '▲' : '▼';
+    }
+
+    // Init inversión slider track
+    const iSlider = document.getElementById('iTasaSlider');
+    iSlider.style.background = `linear-gradient(to right, var(--accent3) 0%, var(--accent) 2%, var(--bg4) 2%)`;
+  </script>
+</body>
+
+</html>
